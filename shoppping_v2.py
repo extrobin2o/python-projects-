@@ -35,7 +35,7 @@ products = {
     "apple": {"price": 180, "stock": 18},
     "orange": {"price": 120, "stock": 20}}
 for product in products :
- print(f"{product:<11}: ₹{products[product]['price']:<6} Stock: {products[product]['stock']:<2}")
+    print(f"{product:<11}: ₹{products[product]['price']:<6} Stock: {products[product]['stock']:<2}")
 print("")
 cart = []
 grand_total = 0
@@ -47,17 +47,27 @@ while True:
         if selected_product in products:
             print(f"Price: ₹{products[selected_product]['price']:>4}")
 
-            quantity = int(input("enter the quantity of product you selected :"))
             
-            if quantity > products[selected_product]["stock"]: 
-                print(f"Sorry, we only have {products[selected_product]['stock']} units of {selected_product} available.")  
-            else:
-                subtotal = products[selected_product]['price'] * quantity
-                print(f"Subtotal: ₹{subtotal:>4}")
-                cart.append({"product": selected_product,"price": products[selected_product]['price'],  "quantity": quantity})
-                grand_total += subtotal
-                products[selected_product]["stock"] -= quantity
-                print(f"✅ {quantity}x {selected_product} added to cart.")
+            while True:
+
+                quantity = input("enter the quantity of product you selected :")
+            
+                if quantity and quantity.isdigit():
+                    quantity = int(quantity)
+                    if quantity > products[selected_product]["stock"]: 
+                        print(f"Sorry, we only have {products[selected_product]['stock']} units of {selected_product} available.")  
+                        continue
+                    else:
+                        subtotal = products[selected_product]['price'] * quantity
+                        print(f"Subtotal: ₹{subtotal:>4}")
+                        cart.append({"product": selected_product,"price": products[selected_product]['price'],  "quantity": quantity})
+                        grand_total += subtotal
+                        products[selected_product]["stock"] -= quantity
+                        print(f"✅ {quantity}x {selected_product} added to cart.")
+                        break
+                else:
+                    print("Invalid quantity. Please enter a valid number.")
+
         else:
             print("invalid product. please try again.")
             
